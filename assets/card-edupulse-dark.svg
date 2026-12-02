@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="200" viewBox="0 0 440 200" fill="none" role="img" aria-labelledby="t">
+  <title id="t">EduPulse (Completed) — Hardened learning management system for courses, grading, and safe uploads backed by 133 CI tests in Docker.</title>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+  <rect x="1" y="1" width="438" height="198" rx="16" fill="#0D121E" stroke="#1E293B" stroke-width="1.25" />
+
+  <!-- Category + status row -->
+  <text x="24" y="31" class="mono" font-size="11" fill="#38BDF8">Coursework</text>
+  <g transform="translate(416 27)">
+    <text x="0" y="4" text-anchor="end" class="sans" font-size="11.5" font-weight="500" fill="#94A3B8">Completed</text>
+    <circle cx="-68" cy="0" r="3.5" fill="#818CF8" />
+  </g>
+
+  <!-- Title (restrained 600 weight) -->
+  <text x="24" y="61" class="sans" font-size="18.5" font-weight="600" letter-spacing="-0.25" fill="#F3F6FC">EduPulse</text>
+
+  <!-- Description -->
+  <text x="24" y="87" class="sans" font-size="13" fill="#94A3B8">Hardened learning management system for courses,</text>
+  <text x="24" y="106" class="sans" font-size="13" fill="#94A3B8">grading, and safe uploads backed by 133 CI tests in</text>
+  <text x="24" y="125" class="sans" font-size="13" fill="#94A3B8">Docker.</text>
+
+  <!-- Stack chips -->
+  <g transform="translate(24 156)">
+    <rect x="0" y="0" width="62" height="24" rx="6" fill="#090D18" stroke="#243247" stroke-width="1" />
+    <text x="31" y="15.5" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3B8">PHP 8.2</text>
+  </g>
+  <g transform="translate(93 156)">
+    <rect x="0" y="0" width="49" height="24" rx="6" fill="#090D18" stroke="#243247" stroke-width="1" />
+    <text x="24.5" y="15.5" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3B8">MySQL</text>
+  </g>
+  <g transform="translate(149 156)">
+    <rect x="0" y="0" width="56" height="24" rx="6" fill="#090D18" stroke="#243247" stroke-width="1" />
+    <text x="28" y="15.5" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3B8">Docker</text>
+  </g>
+
+  <!-- Subtle link cue -->
+  <text x="416" y="172" text-anchor="end" class="sans" font-size="11.5" font-weight="500" fill="#38BDF8">Case study ↗</text>
+</svg>
