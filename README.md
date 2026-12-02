@@ -1,52 +1,30 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img alt="Muhammad Fahim, software developer in Pakistan. Builds web apps with React, Next.js, Node.js and PHP; mobile apps with Flutter and Dart; and AI assistants with the Claude API and WhatsApp." src="assets/banner-light.svg" width="100%"></picture>
+### Muhammad Fahim
 
-I'm a software developer and a student at COMSATS University Islamabad. I build web apps, mobile apps and AI assistants, along with the backends and dashboards behind them, for businesses that use them every day.
+Full-stack web and mobile developer · Computer Science student at COMSATS University Islamabad, Abbottabad Campus (expected graduation 2028).
 
-I'm open to freelance projects and full-time roles.
+I build practical web applications, Flutter mobile apps, and business automation tools — focusing on clean interfaces, reliable backends, and clear architecture. Open to software engineering internships, junior developer roles, and selected freelance projects.
 
-### Things I've built
+[mfahim.dev](https://mfahim.dev) · [LinkedIn](https://www.linkedin.com/in/muhammad-fahim-840732246) · [hello@mfahim.dev](mailto:hello@mfahim.dev)
 
-<p>
-<a href="https://sister-beauty-azure.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sister-beauty-dark.svg"><img alt="Sister Beauty Studio, live site: a booking site for a lash and brow studio in Rome, built with React, Node.js, Express and MongoDB." src="assets/card-sister-beauty-light.svg" width="400"></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-whatsapp-dark.svg"><img alt="WhatsApp AI Assistant, private: answers a business's customers on WhatsApp in English, Urdu or Roman Urdu, captures leads and hands chats to staff. Demo on request." src="assets/card-whatsapp-light.svg" width="400"></picture>
-<a href="https://swapspace-beta.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-swapspace-dark.svg"><img alt="SwapSpace, live beta: a campus platform where students swap books, notes and skills, built with React, TypeScript, Express, Prisma and PostgreSQL." src="assets/card-swapspace-light.svg" width="400"></picture></a>
-<a href="https://github.com/mfahim-dev/EduPulse"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-edupulse-dark.svg"><img alt="EduPulse, public code: a learning management system built with PHP, MySQL, Bootstrap and Docker." src="assets/card-edupulse-light.svg" width="400"></picture></a>
-</p>
+---
 
-### Tools I use
+### Selected work
 
-**Languages**
+| Project | What it does | Stack | Links |
+| --- | --- | --- | --- |
+| [Salon booking platform](https://mfahim.dev/work/salon-booking) | Bilingual (EN/IT) booking flow with collision-safe slot reservation, email verification, and a 2FA admin dashboard. | React, Vite, Express, MongoDB | [Case study](https://mfahim.dev/work/salon-booking) · [Demo](https://sister-beauty-azure.vercel.app) · [Code](https://github.com/mfahim-dev/sister-beauty) |
+| [WhatsApp AI assistant](https://mfahim.dev/work/whatsapp-assistant) | Grounded customer assistant in English, Urdu, and Roman Urdu with lead pipeline, live SSE inbox, and human takeover. | Next.js, Express, PostgreSQL, Redis, Claude API | [Case study](https://mfahim.dev/work/whatsapp-assistant) · [Code](https://github.com/mfahim-dev/WhatsappBot) |
+| [SwapSpace](https://mfahim.dev/work/swapspace) | Campus resource and skill exchange platform with verified student sign-up, explainable matching, and stateful swap lifecycle. | TypeScript, React, Express, Prisma, PostgreSQL | [Case study](https://mfahim.dev/work/swapspace) · [Live](https://swapspace.page) · [Code](https://github.com/mfahim-dev/SwapSpace) |
+| [EduPulse](https://mfahim.dev/work/edupulse) | Hardened learning management system for courses, assignments, grading, and role-scoped uploads backed by 133 CI tests. | PHP 8.2, MySQL, Bootstrap, Docker, PHPUnit | [Case study](https://mfahim.dev/work/edupulse) · [Code](https://github.com/mfahim-dev/EduPulse) |
 
-<p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts%2Cjs%2Cpython%2Cjava%2Ccpp%2Cc%2Ccs%2Cphp%2Cdart&perline=9&theme=dark"><img alt="Languages: TypeScript, JavaScript, Python, Java, C++, C, C#, PHP and Dart." src="https://skillicons.dev/icons?i=ts%2Cjs%2Cpython%2Cjava%2Ccpp%2Cc%2Ccs%2Cphp%2Cdart&perline=9&theme=light"></picture>
-</p>
+Full archive and architecture breakdowns at [mfahim.dev/work](https://mfahim.dev/work).
 
-**Frontend and mobile**
+---
 
-<p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html%2Ccss%2Creact%2Cnextjs%2Ctailwind%2Cbootstrap%2Cvite%2Cflutter&perline=8&theme=dark"><img alt="Frontend and mobile: HTML, CSS, React, Next.js, Tailwind CSS, Bootstrap, Vite and Flutter." src="https://skillicons.dev/icons?i=html%2Ccss%2Creact%2Cnextjs%2Ctailwind%2Cbootstrap%2Cvite%2Cflutter&perline=8&theme=light"></picture>
-</p>
+### Stack
 
-**Backend and databases**
-
-<p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nodejs%2Cexpress%2Cprisma%2Cpostgres%2Cmysql%2Cmongodb%2Credis%2Csupabase&perline=8&theme=dark"><img alt="Backend and databases: Node.js, Express, Prisma, PostgreSQL, MySQL, MongoDB, Redis and Supabase." src="https://skillicons.dev/icons?i=nodejs%2Cexpress%2Cprisma%2Cpostgres%2Cmysql%2Cmongodb%2Credis%2Csupabase&perline=8&theme=light"></picture>
-</p>
-
-**Cloud and DevOps**
-
-<p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=docker%2Caws%2Ccloudflare%2Cvercel%2Cgithubactions&perline=5&theme=dark"><img alt="Cloud and DevOps: Docker, AWS, Cloudflare, Vercel and GitHub Actions." src="https://skillicons.dev/icons?i=docker%2Caws%2Ccloudflare%2Cvercel%2Cgithubactions&perline=5&theme=light"></picture>
-</p>
-
-**Tools**
-
-<p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=git%2Cgithub%2Cvscode%2Cpostman%2Clinux%2Cvitest%2Csentry&perline=7&theme=dark"><img alt="Tools: Git, GitHub, VS Code, Postman, Linux, Vitest and Sentry." src="https://skillicons.dev/icons?i=git%2Cgithub%2Cvscode%2Cpostman%2Clinux%2Cvitest%2Csentry&perline=7&theme=light"></picture>
-</p>
-
-### My GitHub activity
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=mfahim-dev&card_width=900&border_radius=20&background=232A33&border=3D4652&stroke=3D4652&ring=F2B544&fire=F2B544&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=F2B544&sideLabels=9198A1&dates=9198A1"><img alt="Muhammad Fahim's GitHub contribution streak: total contributions, current streak and longest streak." src="https://streak-stats.demolab.com?user=mfahim-dev&card_width=900&border_radius=20&background=F3F7F4&border=CFE0D6&stroke=CFE0D6&ring=F2B544&fire=C47F00&currStreakNum=0D2B22&sideNums=0D2B22&currStreakLabel=8A5300&sideLabels=4F6B5F&dates=4F6B5F" width="100%"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=mfahim-dev&bg_color=232A33&color=9198A1&title_color=E6EDF3&line=F2B544&point=E6EDF3&area=true&area_color=F2B544&border_color=3D4652&radius=20&custom_title=Contributions%20in%20the%20last%2031%20days"><img alt="Graph of Muhammad Fahim's GitHub contributions per day over the last 31 days." src="https://github-readme-activity-graph.vercel.app/graph?username=mfahim-dev&bg_color=F3F7F4&color=4F6B5F&title_color=0D2B22&line=C47F00&point=0D2B22&area=true&area_color=F2B544&border_color=CFE0D6&radius=20&custom_title=Contributions%20in%20the%20last%2031%20days" width="100%"></picture>
+- Frontend: React, Next.js, TypeScript, Tailwind CSS
+- Backend & data: Node.js, Express, MongoDB, PostgreSQL, Prisma, Redis, PHP, MySQL
+- Mobile: Flutter
+- AI & integrations: Claude API, WhatsApp Cloud API, Supabase
+- Languages: TypeScript, JavaScript, Java, C, C#, Python, SQL
