@@ -136,7 +136,7 @@ function headerSvg(t, mode) {
   <!-- Identity row (y: 108..184) -->
   <text x="24" y="142" class="sans" font-size="24" font-weight="600" letter-spacing="-0.6" fill="${t.text}">Muhammad Fahim</text>
   <!-- Subtle verified mark -->
-  <g transform="translate(218 126)">
+  <g transform="translate(232 126)">
     <circle cx="8" cy="8" r="7" fill="${t.activeDot}" />
     <path d="M5 8.2L7.1 10.3L11.2 6" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
   </g>
@@ -364,7 +364,7 @@ function stackCardSvg(t, mode) {
 }
 
 for (const [mode, t] of Object.entries(themes)) {
-  writeFileSync(join(out, `header-${mode}.svg`), headerSvg(t, mode))
+  writeFileSync(join(out, `hero-${mode}.svg`), headerSvg(t, mode))
   for (const p of projects) {
     writeFileSync(join(out, `${p.file}-${mode}.svg`), projectCardSvg(t, p))
   }

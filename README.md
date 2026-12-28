@@ -1,5 +1,5 @@
 <p>
-<a href="https://mfahim.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img alt="Muhammad Fahim — Full-Stack Developer & Software Engineer. Open to internships, junior roles & freelance. Visit mfahim.dev." src="assets/header-light.svg" width="100%"></picture></a>
+<a href="https://mfahim.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img alt="Muhammad Fahim — Full-Stack Developer & Software Engineer. Open to internships, junior roles & freelance. Visit mfahim.dev." src="assets/hero-light.svg" width="100%"></picture></a>
 </p>
 
 <p>

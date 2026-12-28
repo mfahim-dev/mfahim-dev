@@ -44,7 +44,7 @@
   <!-- Identity row (y: 108..184) -->
   <text x="24" y="142" class="sans" font-size="24" font-weight="600" letter-spacing="-0.6" fill="#09090B">Muhammad Fahim</text>
   <!-- Subtle verified mark -->
-  <g transform="translate(218 126)">
+  <g transform="translate(232 126)">
     <circle cx="8" cy="8" r="7" fill="#2563EB" />
     <path d="M5 8.2L7.1 10.3L11.2 6" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
   </g>
