@@ -1,5 +1,5 @@
 <p>
-<a href="https://mfahim.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img alt="Muhammad Fahim — Full-Stack Developer & Software Engineer. Open to internships, junior roles & freelance. Visit mfahim.dev." src="assets/hero-light.svg" width="100%"></picture></a>
+<a href="https://mfahim.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=2"><img alt="Muhammad Fahim — Full-Stack Developer & Software Engineer. Open to internships, junior roles & freelance. Visit mfahim.dev." src="assets/hero-light.svg?v=2" width="100%"></picture></a>
 </p>
 
 <p>
@@ -10,5 +10,5 @@
 </p>
 
 <p>
-<a href="https://mfahim.dev/#about"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img alt="Stack: 01 Frontend (React, Next.js, TypeScript, Tailwind CSS), 02 Backend & Data (Node.js, Express, MongoDB, PostgreSQL, Prisma, Redis, PHP, MySQL), 03 Mobile & AI (Flutter, Claude API, WhatsApp Cloud API, Supabase), and 04 Languages." src="assets/stack-light.svg" width="100%"></picture></a>
+<a href="https://mfahim.dev/#about"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg?v=2"><img alt="Stack: 01 Frontend (React, Next.js, TypeScript, Tailwind CSS), 02 Backend & Data (Node.js, Express, MongoDB, PostgreSQL, Prisma, Redis, PHP, MySQL), 03 Mobile & AI (Flutter, Claude API, WhatsApp Cloud API, Supabase), and 04 Languages." src="assets/stack-light.svg?v=2" width="100%"></picture></a>
 </p>

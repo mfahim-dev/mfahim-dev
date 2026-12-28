@@ -162,11 +162,11 @@ function headerSvg(t, mode) {
     <text x="23" y="11" class="mono" font-size="11" fill="${t.secondary}">CS Student · COMSATS Abbottabad (2028)</text>
   </g>
 
-  <!-- Cell 1,2: LinkedIn -->
+  <!-- Cell 1,2: Website -->
   <g transform="translate(${W / 2 + 24} 191)">
     <rect x="0.5" y="0.5" width="14" height="14" rx="2" fill="${t.surface}" stroke="${t.border}" stroke-width="1" />
-    <text x="7.5" y="10.5" text-anchor="middle" class="sans" font-size="8.5" font-weight="700" fill="${t.muted}">in</text>
-    <text x="23" y="11" class="mono" font-size="11" fill="${t.secondary}">linkedin.com/in/muhammad-fahim-840732246</text>
+    <circle cx="7.5" cy="7.5" r="3.5" stroke="${t.muted}" stroke-width="1" />
+    <text x="23" y="11" class="mono" font-size="11" fill="${t.text}">mfahim.dev ↗</text>
   </g>
 
   <!-- Cell 2,1: Location -->
@@ -177,11 +177,11 @@ function headerSvg(t, mode) {
     <text x="23" y="11" class="mono" font-size="11" fill="${t.secondary}">Pakistan</text>
   </g>
 
-  <!-- Cell 2,2: Email -->
+  <!-- Cell 2,2: LinkedIn -->
   <g transform="translate(${W / 2 + 24} 219)">
     <rect x="0.5" y="0.5" width="14" height="14" rx="2" fill="${t.surface}" stroke="${t.border}" stroke-width="1" />
-    <path d="M4 5.5H11V10H4V5.5ZM4 5.5L7.5 8L11 5.5" stroke="${t.muted}" stroke-width="1" />
-    <text x="23" y="11" class="mono" font-size="11" fill="${t.secondary}">hello@mfahim.dev</text>
+    <text x="7.5" y="10.5" text-anchor="middle" class="sans" font-size="8.5" font-weight="700" fill="${t.muted}">in</text>
+    <text x="23" y="11" class="mono" font-size="11" fill="${t.secondary}">linkedin.com/in/muhammad-fahim-840732246</text>
   </g>
 
   <line x1="0" y1="240.5" x2="${W}" y2="240.5" stroke="${t.border}" stroke-width="1" />
