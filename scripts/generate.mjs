@@ -1,4 +1,4 @@
-// Generates mfahim.dev-matched dark and light SVGs into assets/.
+// Generates ultra-minimal chanhdai.com-inspired dark and light SVGs into assets/.
 // Run: node scripts/generate.mjs
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -7,39 +7,44 @@ import { fileURLToPath } from 'node:url'
 const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets')
 mkdirSync(out, { recursive: true })
 
-const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif"
-const MONO = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+const SANS = "'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+const MONO = "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
 
 const themes = {
-  dark: {
-    bg: '#070A12',
-    surface: '#0D121E',
-    surface2: '#141C2D',
-    border: '#1E293B',
-    text: '#F3F6FC',
-    muted: '#94A3B8',
-    accent: '#38BDF8',
-    accent2: '#818CF8',
-    ok: '#34D399',
-    chipBg: '#090D18',
-    chipBorder: '#243247',
-  },
   light: {
-    bg: '#F8FAFC',
-    surface: '#FFFFFF',
-    surface2: '#F1F5F9',
-    border: '#E2E8F0',
-    text: '#0F172A',
-    muted: '#475569',
-    accent: '#0369A1',
-    accent2: '#4F46E5',
-    ok: '#15803D',
-    chipBg: '#F8FAFC',
-    chipBorder: '#CBD5E1',
+    bg: '#FFFFFF',
+    surface: '#FAFAFA',
+    border: '#E4E4E7',
+    borderStrong: '#D4D4D8',
+    hatch: '#E4E4E7',
+    text: '#09090B',
+    secondary: '#52525B',
+    muted: '#71717A',
+    faint: '#A1A1AA',
+    activeDot: '#2563EB',
+    idleDot: '#A1A1AA',
+    chipBg: '#FAFAFA',
+    chipBorder: '#E4E4E7',
+  },
+  dark: {
+    bg: '#09090B',
+    surface: '#111113',
+    border: '#27272A',
+    borderStrong: '#3F3F46',
+    hatch: '#27272A',
+    text: '#FAFAFA',
+    secondary: '#A1A1AA',
+    muted: '#71717A',
+    faint: '#52525B',
+    activeDot: '#3B82F6',
+    idleDot: '#52525B',
+    chipBg: '#111113',
+    chipBorder: '#27272A',
   },
 }
 
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const esc = (s) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 function wrap(text, maxChars, maxLines) {
   const lines = []
@@ -72,193 +77,260 @@ function doc(w, h, title, body) {
 `
 }
 
+function hatchPattern(id, color, size = 8) {
+  return `<pattern id="${id}" width="${size}" height="${size}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="${size}" stroke="${color}" stroke-width="1" />
+    </pattern>`
+}
+
+function crosshair(x, y, color) {
+  return `<path d="M${x - 4} ${y}H${x + 4}M${x} ${y - 4}V${y + 4}" stroke="${color}" stroke-width="1" />`
+}
+
 function headerSvg(t, mode) {
   const W = 900
-  const H = 176
-  const gradId = `hgrad-${mode}`
+  const H = 264
+  const patId = `hatch-h-${mode}`
   const pillText = 'Open to internships, junior roles & freelance'
-  const pillW = Math.round(pillText.length * 6.55) + 34
+  const pillW = Math.round(pillText.length * 6.65) + 34
 
   return doc(
     W,
     H,
-    'Muhammad Fahim — Full-Stack Developer & Software Engineer. Computer Science student at COMSATS Abbottabad. Open to internships, junior roles, and selected freelance projects.',
+    'Muhammad Fahim — Full-Stack Developer & Software Engineer. CS Student at COMSATS Abbottabad. Open to internships, junior roles & freelance.',
     `<defs>
-    <linearGradient id="${gradId}" x1="0" y1="0" x2="${W}" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="${t.accent}" stop-opacity="0.85" />
-      <stop offset="50%" stop-color="${t.accent2}" stop-opacity="0.7" />
-      <stop offset="100%" stop-color="${t.accent}" stop-opacity="0.2" />
-    </linearGradient>
-    <radialGradient id="glow-${mode}" cx="82%" cy="18%" r="48%">
-      <stop offset="0%" stop-color="${t.accent}" stop-opacity="${mode === 'dark' ? '0.13' : '0.07'}" />
-      <stop offset="100%" stop-color="${t.accent}" stop-opacity="0" />
-    </radialGradient>
-    <clipPath id="clip-${mode}">
-      <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" />
-    </clipPath>
+    ${hatchPattern(patId, t.hatch, 8)}
   </defs>
 
-  <g clip-path="url(#clip-${mode})">
-    <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" fill="${t.surface}" />
-    <rect x="1" y="1" width="${W - 2}" height="${H - 2}" fill="url(#glow-${mode})" />
-    <rect x="0" y="0" width="${W}" height="3" fill="url(#${gradId})" />
+  <!-- Outer architectural frame -->
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="${t.bg}" stroke="${t.border}" stroke-width="1" />
+
+  <!-- Top blueprint dimension bar (y: 0..24) -->
+  <rect x="1" y="1" width="${W - 2}" height="23" fill="url(#${patId})" />
+  <line x1="0" y1="24.5" x2="${W}" y2="24.5" stroke="${t.border}" stroke-width="1" />
+  <rect x="${W / 2 - 42}" y="4" width="84" height="17" fill="${t.bg}" stroke="${t.border}" stroke-width="1" />
+  <text x="${W / 2}" y="15.5" text-anchor="middle" class="mono" font-size="9.5" fill="${t.muted}">← 900 →</text>
+
+  <!-- Blueprint monogram banner (y: 24..108) -->
+  <line x1="24.5" y1="24" x2="24.5" y2="108" stroke="${t.border}" stroke-width="1" />
+  <line x1="${W - 24.5}" y1="24" x2="${W - 24.5}" y2="108" stroke="${t.border}" stroke-width="1" />
+  ${crosshair(24.5, 24.5, t.borderStrong)}
+  ${crosshair(W - 24.5, 24.5, t.borderStrong)}
+  ${crosshair(24.5, 108.5, t.borderStrong)}
+  ${crosshair(W - 24.5, 108.5, t.borderStrong)}
+
+  <!-- Subtle centered architectural wireframe MF mark -->
+  <g transform="translate(${W / 2 - 42} 40)">
+    <!-- Subtle bounding guide box -->
+    <rect x="-10" y="-6" width="104" height="62" stroke="${t.border}" stroke-width="1" stroke-dasharray="2 3" />
+    <!-- Geometric M (extruded architectural wireframe) -->
+    <path d="M6 46V6L22 28L38 6V46" stroke="${t.text}" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" />
+    <path d="M10 46V13L22 30L34 13V46" stroke="${t.faint}" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter" opacity="0.55" />
+    <!-- Geometric F -->
+    <path d="M52 46V6H78M52 25H73" stroke="${t.text}" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" />
+    <rect x="72" y="40" width="6" height="6" fill="${t.text}" />
   </g>
-  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" stroke="${t.border}" stroke-width="1.25" />
 
-  <!-- MF geometric brand mark (matches mfahim.dev favicon) -->
-  <g transform="translate(32 42)">
-    <rect x="0" y="0" width="56" height="56" rx="14" fill="${t.bg}" stroke="${t.border}" stroke-width="1.25" />
-    <g transform="scale(0.875)">
-      <path d="M14 44V20L23.5 33.5L33 20V44" stroke="${t.text}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M40.5 44V20H51M40.5 31.5H49" stroke="${t.accent}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
-      <circle cx="50" cy="43" r="2.6" fill="${t.accent}" />
-    </g>
+  <line x1="0" y1="108.5" x2="${W}" y2="108.5" stroke="${t.border}" stroke-width="1" />
+
+  <!-- Identity row (y: 108..184) -->
+  <text x="24" y="142" class="sans" font-size="24" font-weight="600" letter-spacing="-0.6" fill="${t.text}">Muhammad Fahim</text>
+  <!-- Subtle verified mark -->
+  <g transform="translate(218 126)">
+    <circle cx="8" cy="8" r="7" fill="${t.activeDot}" />
+    <path d="M5 8.2L7.1 10.3L11.2 6" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="24" y="166" class="mono" font-size="12" fill="${t.secondary}">Full-Stack Developer &amp; Software Engineer — web apps, Flutter &amp; AI tools.</text>
+
+  <!-- Minimal availability tag -->
+  <g transform="translate(${W - pillW - 24} 123)">
+    <rect x="0.5" y="0.5" width="${pillW - 1}" height="25" rx="3" fill="${t.chipBg}" stroke="${t.chipBorder}" stroke-width="1" />
+    <circle cx="13" cy="13" r="3" fill="${t.activeDot}" />
+    <text x="23" y="16.5" class="mono" font-size="10.5" fill="${t.secondary}">${esc(pillText)}</text>
   </g>
 
-  <!-- Identity (calm 600 weight, no extra boldness) -->
-  <text x="108" y="64" class="sans" font-size="26" font-weight="600" letter-spacing="-0.4" fill="${t.text}">Muhammad Fahim</text>
-  <text x="108" y="90" class="sans" font-size="14.5" font-weight="500" fill="${t.accent}">Full-Stack Developer &amp; Software Engineer</text>
-  <text x="32" y="132" class="sans" font-size="13.5" fill="${t.muted}">I build web apps, Flutter mobile apps, and business automation tools with clean interfaces and reliable backends.</text>
-  <text x="32" y="153" class="mono" font-size="11.5" fill="${t.muted}">CS Student · COMSATS University Islamabad, Abbottabad Campus (2028)</text>
+  <line x1="0" y1="184.5" x2="${W}" y2="184.5" stroke="${t.border}" stroke-width="1" />
 
-  <!-- Availability pill -->
-  <g transform="translate(${W - pillW - 32} 36)">
-    <rect x="0" y="0" width="${pillW}" height="30" rx="15" fill="${t.chipBg}" stroke="${t.chipBorder}" stroke-width="1" />
-    <circle cx="15" cy="15" r="4" fill="${t.ok}" />
-    <text x="27" y="19" class="sans" font-size="12" font-weight="500" fill="${t.text}">${esc(pillText)}</text>
+  <!-- 2-column hairline info grid (y: 184..240) -->
+  <line x1="${W / 2 + 0.5}" y1="184" x2="${W / 2 + 0.5}" y2="240" stroke="${t.border}" stroke-width="1" />
+  <line x1="0" y1="212.5" x2="${W}" y2="212.5" stroke="${t.border}" stroke-width="1" />
+
+  <!-- Cell 1,1: Education -->
+  <g transform="translate(24 191)">
+    <rect x="0.5" y="0.5" width="14" height="14" rx="2" fill="${t.surface}" stroke="${t.border}" stroke-width="1" />
+    <path d="M4 7.5L7.5 5.5L11 7.5L7.5 9.5L4 7.5Z" stroke="${t.muted}" stroke-width="1" />
+    <text x="23" y="11" class="mono" font-size="11" fill="${t.secondary}">CS Student · COMSATS Abbottabad (2028)</text>
   </g>
 
-  <!-- Site mark -->
-  <text x="${W - 32}" y="153" text-anchor="end" class="mono" font-size="12" font-weight="500" fill="${t.accent}">mfahim.dev ↗</text>`,
+  <!-- Cell 1,2: Website -->
+  <g transform="translate(${W / 2 + 24} 191)">
+    <rect x="0.5" y="0.5" width="14" height="14" rx="2" fill="${t.surface}" stroke="${t.border}" stroke-width="1" />
+    <circle cx="7.5" cy="7.5" r="3.5" stroke="${t.muted}" stroke-width="1" />
+    <text x="23" y="11" class="mono" font-size="11" fill="${t.text}">mfahim.dev ↗</text>
+  </g>
+
+  <!-- Cell 2,1: Focus / Location -->
+  <g transform="translate(24 219)">
+    <rect x="0.5" y="0.5" width="14" height="14" rx="2" fill="${t.surface}" stroke="${t.border}" stroke-width="1" />
+    <path d="M5 5.5L7.5 7.5L5 9.5M8.2 9.5H10.5" stroke="${t.muted}" stroke-width="1" stroke-linecap="square" />
+    <text x="23" y="11" class="mono" font-size="11" fill="${t.secondary}">Pakistan · MERN, Next.js &amp; Flutter</text>
+  </g>
+
+  <!-- Cell 2,2: Email -->
+  <g transform="translate(${W / 2 + 24} 219)">
+    <rect x="0.5" y="0.5" width="14" height="14" rx="2" fill="${t.surface}" stroke="${t.border}" stroke-width="1" />
+    <path d="M4 5.5H11V10H4V5.5ZM4 5.5L7.5 8L11 5.5" stroke="${t.muted}" stroke-width="1" />
+    <text x="23" y="11" class="mono" font-size="11" fill="${t.secondary}">hello@mfahim.dev</text>
+  </g>
+
+  <line x1="0" y1="240.5" x2="${W}" y2="240.5" stroke="${t.border}" stroke-width="1" />
+
+  <!-- Bottom 45-degree diagonal hatched divider strip (y: 240..264) -->
+  <rect x="1" y="241" width="${W - 2}" height="22" fill="url(#${patId})" />`,
   )
 }
 
 const projects = [
   {
+    index: '01',
     file: 'card-salon-booking',
     title: 'Salon booking platform',
-    category: 'Client project',
+    category: 'CLIENT PROJECT',
     status: 'Demo live',
-    statusDot: 'ok',
-    summary: 'Bilingual (EN/IT) appointment booking with atomic slot claims, email verification, and a 2FA studio dashboard.',
+    active: true,
+    summary: 'Bilingual (EN/IT) booking with atomic slot claims, email verification, and a 2FA dashboard.',
     stack: ['React', 'Express', 'MongoDB'],
   },
   {
+    index: '02',
     file: 'card-whatsapp',
     title: 'WhatsApp AI assistant',
-    category: 'Product',
+    category: 'PRODUCT',
     status: 'In development',
-    statusDot: 'accent',
-    summary: 'Grounded WhatsApp assistant in English, Urdu, and Roman Urdu with lead pipeline, live SSE inbox, and staff takeover.',
+    active: true,
+    summary: 'Grounded EN/UR/Roman Urdu assistant with lead pipeline, live SSE inbox, and staff takeover.',
     stack: ['Next.js', 'Redis', 'Claude API'],
   },
   {
+    index: '03',
     file: 'card-swapspace',
     title: 'SwapSpace',
-    category: 'Campus platform',
+    category: 'CAMPUS PLATFORM',
     status: 'Live beta',
-    statusDot: 'ok',
-    summary: 'Campus resource and skill exchange with verified student sign-up, explainable matches, and stateful swap lifecycle.',
+    active: true,
+    summary: 'Campus resource &amp; skill exchange with verified student auth and explainable matching.',
     stack: ['TypeScript', 'Prisma', 'PostgreSQL'],
   },
   {
+    index: '04',
     file: 'card-edupulse',
     title: 'EduPulse',
-    category: 'Coursework',
+    category: 'COURSEWORK',
     status: 'Completed',
-    statusDot: 'accent2',
-    summary: 'Hardened learning management system for courses, grading, and safe uploads backed by 133 CI tests in Docker.',
+    active: false,
+    summary: 'Hardened PHP &amp; MySQL learning management system backed by 133 CI tests in Docker.',
     stack: ['PHP 8.2', 'MySQL', 'Docker'],
   },
 ]
 
 function projectCardSvg(t, p) {
-  const W = 440
-  const H = 200
-  const lines = wrap(p.summary, 52, 3)
-  const dotColor = t[p.statusDot]
+  const W = 442
+  const H = 156
+  // Unescape &amp; only for wrapping length calculation
+  const rawSummary = p.summary.replace(/&amp;/g, '&')
+  const lines = wrap(rawSummary, 55, 2)
+  const dotColor = p.active ? t.activeDot : t.idleDot
 
-  let chipX = 24
+  let chipX = 20
   const chips = p.stack
     .map((item) => {
-      const cw = Math.round(item.length * 6.6) + 16
-      const el = `<g transform="translate(${chipX} 156)">
-    <rect x="0" y="0" width="${cw}" height="24" rx="6" fill="${t.chipBg}" stroke="${t.chipBorder}" stroke-width="1" />
-    <text x="${cw / 2}" y="15.5" text-anchor="middle" class="mono" font-size="10.5" fill="${t.muted}">${esc(item)}</text>
+      const cw = Math.round(item.length * 6.3) + 14
+      const el = `<g transform="translate(${chipX} 122)">
+    <rect x="0.5" y="0.5" width="${cw - 1}" height="20" rx="3" fill="${t.chipBg}" stroke="${t.chipBorder}" stroke-width="1" />
+    <text x="${cw / 2}" y="13.5" text-anchor="middle" class="mono" font-size="10" fill="${t.secondary}">${esc(item)}</text>
   </g>`
-      chipX += cw + 7
+      chipX += cw + 6
       return el
     })
     .join('\n  ')
 
-  if (chipX > W - 110) {
-    throw new Error(`Chips overflow CTA area on "${p.title}" (end=${chipX}, max=${W - 110})`)
+  if (chipX > W - 56) {
+    throw new Error(`Chips overflow arrow area on "${p.title}" (end=${chipX}, max=${W - 56})`)
   }
 
   return doc(
     W,
     H,
-    `${p.title} (${p.status}) — ${p.summary}`,
-    `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="16" fill="${t.surface}" stroke="${t.border}" stroke-width="1.25" />
+    `${p.title} (${p.status}) — ${rawSummary}`,
+    `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="${t.bg}" stroke="${t.border}" stroke-width="1" />
 
-  <!-- Category + status row -->
-  <text x="24" y="31" class="mono" font-size="11" fill="${t.accent}">${esc(p.category)}</text>
-  <g transform="translate(${W - 24} 27)">
-    <text x="0" y="4" text-anchor="end" class="sans" font-size="11.5" font-weight="500" fill="${t.muted}">${esc(p.status)}</text>
-    <circle cx="${-(Math.round(p.status.length * 6.4) + 10)}" cy="0" r="3.5" fill="${dotColor}" />
+  <!-- Top meta bar -->
+  <line x1="0" y1="32.5" x2="${W}" y2="32.5" stroke="${t.border}" stroke-width="1" />
+  <text x="20" y="20" class="mono" font-size="10" letter-spacing="0.6" fill="${t.faint}">${p.index}</text>
+  <text x="38" y="20" class="mono" font-size="10" letter-spacing="0.7" fill="${t.muted}">${esc(p.category)}</text>
+
+  <g transform="translate(${W - 20} 16.5)">
+    <text x="0" y="3.5" text-anchor="end" class="mono" font-size="10" fill="${t.muted}">${esc(p.status)}</text>
+    <circle cx="${-(Math.round(p.status.length * 6.1) + 9)}" cy="0" r="2.75" fill="${dotColor}" />
   </g>
 
-  <!-- Title (restrained 600 weight) -->
-  <text x="24" y="61" class="sans" font-size="18.5" font-weight="600" letter-spacing="-0.25" fill="${t.text}">${esc(p.title)}</text>
+  <!-- Title -->
+  <text x="20" y="60" class="sans" font-size="16.5" font-weight="600" letter-spacing="-0.35" fill="${t.text}">${esc(p.title)}</text>
 
-  <!-- Description -->
+  <!-- Description (2 crisp lines) -->
   ${lines
     .map(
       (line, idx) =>
-        `<text x="24" y="${87 + idx * 19}" class="sans" font-size="13" fill="${t.muted}">${esc(line)}</text>`,
+        `<text x="20" y="${83 + idx * 18}" class="sans" font-size="12.5" fill="${t.secondary}">${esc(line)}</text>`,
     )
     .join('\n  ')}
 
   <!-- Stack chips -->
   ${chips}
 
-  <!-- Subtle link cue -->
-  <text x="${W - 24}" y="172" text-anchor="end" class="sans" font-size="11.5" font-weight="500" fill="${t.accent}">Case study ↗</text>`,
+  <!-- Minimal arrow cue -->
+  <text x="${W - 20}" y="136" text-anchor="end" class="mono" font-size="12.5" fill="${t.muted}">↗</text>`,
   )
 }
 
 const stackRows = [
-  ['Frontend', ['React', 'Next.js', 'TypeScript', 'Tailwind CSS']],
-  ['Backend & data', ['Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'Prisma', 'Redis', 'PHP', 'MySQL']],
-  ['Mobile & AI', ['Flutter', 'Claude API', 'WhatsApp Cloud API', 'Supabase']],
-  ['Languages', ['TypeScript', 'JavaScript', 'Java', 'C', 'C#', 'Python', 'SQL']],
+  ['01', 'Frontend', ['React', 'Next.js', 'TypeScript', 'Tailwind CSS']],
+  ['02', 'Backend & Data', ['Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'Prisma', 'Redis', 'PHP', 'MySQL']],
+  ['03', 'Mobile & AI', ['Flutter', 'Claude API', 'WhatsApp Cloud API', 'Supabase']],
+  ['04', 'Languages', ['TypeScript', 'JavaScript', 'Java', 'C', 'C#', 'Python', 'SQL']],
 ]
 
-function stackCardSvg(t) {
+function stackCardSvg(t, mode) {
   const W = 900
-  const H = 196
+  const H = 216
+  const patId = `hatch-s-${mode}`
+  const labelColW = 190
+
   const rows = stackRows
-    .map(([group, items], rowIdx) => {
-      const y = 52 + rowIdx * 34
-      let x = 166
+    .map(([num, group, items], rowIdx) => {
+      const rowTop = 34 + rowIdx * 40
+      const textY = rowTop + 24
+      let x = labelColW + 16
       const chips = items
         .map((item) => {
-          const cw = Math.round(item.length * 6.8) + 18
-          const chip = `<g transform="translate(${x} ${y - 16})">
-      <rect x="0" y="0" width="${cw}" height="24" rx="6" fill="${t.chipBg}" stroke="${t.chipBorder}" stroke-width="1" />
-      <text x="${cw / 2}" y="15.5" text-anchor="middle" class="mono" font-size="10.8" fill="${t.text}">${esc(item)}</text>
+          const cw = Math.round(item.length * 6.45) + 16
+          const chip = `<g transform="translate(${x} ${rowTop + 9})">
+      <rect x="0.5" y="0.5" width="${cw - 1}" height="21" rx="3" fill="${t.chipBg}" stroke="${t.chipBorder}" stroke-width="1" />
+      <text x="${cw / 2}" y="14" text-anchor="middle" class="mono" font-size="10.2" fill="${t.secondary}">${esc(item)}</text>
     </g>`
-          x += cw + 8
+          x += cw + 7
           return chip
         })
         .join('\n    ')
 
-      const divider =
-        rowIdx < stackRows.length - 1
-          ? `<line x1="24" y1="${y + 15}" x2="${W - 24}" y2="${y + 15}" stroke="${t.border}" stroke-width="1" opacity="0.65" />`
-          : ''
+      if (x > W - 16) {
+        throw new Error(`Stack chips overflow on "${group}" (end=${x}, max=${W - 16})`)
+      }
 
-      return `<text x="24" y="${y}" class="sans" font-size="13" font-weight="500" fill="${t.muted}">${esc(group)}</text>
+      const divider = `<line x1="0" y1="${rowTop + 40.5}" x2="${W}" y2="${rowTop + 40.5}" stroke="${t.border}" stroke-width="1" />`
+
+      return `<text x="20" y="${textY}" class="mono" font-size="10.5" fill="${t.faint}">${num}</text>
+    <text x="44" y="${textY}" class="sans" font-size="12.5" font-weight="500" fill="${t.text}">${esc(group)}</text>
     ${chips}
     ${divider}`
     })
@@ -267,11 +339,27 @@ function stackCardSvg(t) {
   return doc(
     W,
     H,
-    'Technical stack: Frontend, Backend & data, Mobile & AI, and Languages.',
-    `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="16" fill="${t.surface}" stroke="${t.border}" stroke-width="1.25" />
-  <text x="24" y="28" class="mono" font-size="11" fill="${t.accent}">Technical stack</text>
-  <text x="${W - 24}" y="28" text-anchor="end" class="sans" font-size="11.5" fill="${t.muted}">Tools backed by shipped projects on mfahim.dev</text>
-  ${rows}`,
+    'Technical stack: Frontend, Backend & Data, Mobile & AI, and Languages.',
+    `<defs>
+    ${hatchPattern(patId, t.hatch, 8)}
+  </defs>
+
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="${t.bg}" stroke="${t.border}" stroke-width="1" />
+
+  <!-- Top header bar (y: 0..34) -->
+  <line x1="0" y1="34.5" x2="${W}" y2="34.5" stroke="${t.border}" stroke-width="1" />
+  <text x="20" y="21" class="mono" font-size="10" letter-spacing="0.9" fill="${t.muted}">STACK</text>
+  <text x="${W - 20}" y="21" text-anchor="end" class="mono" font-size="10" letter-spacing="0.5" fill="${t.faint}">SHIPPED IN PRODUCTION</text>
+
+  <!-- Vertical column hairline -->
+  <line x1="${labelColW + 0.5}" y1="34" x2="${labelColW + 0.5}" y2="194" stroke="${t.border}" stroke-width="1" />
+
+  ${rows}
+
+  <!-- Bottom 45-degree diagonal hatched strip (y: 194..216) -->
+  <rect x="1" y="195" width="${W - 2}" height="20" fill="url(#${patId})" />
+  <rect x="${W / 2 - 46}" y="197" width="92" height="16" fill="${t.bg}" stroke="${t.border}" stroke-width="1" />
+  <text x="${W / 2}" y="208" text-anchor="middle" class="mono" font-size="9.5" fill="${t.muted}">mfahim.dev</text>`,
   )
 }
 
@@ -280,7 +368,7 @@ for (const [mode, t] of Object.entries(themes)) {
   for (const p of projects) {
     writeFileSync(join(out, `${p.file}-${mode}.svg`), projectCardSvg(t, p))
   }
-  writeFileSync(join(out, `stack-${mode}.svg`), stackCardSvg(t))
+  writeFileSync(join(out, `stack-${mode}.svg`), stackCardSvg(t, mode))
 }
 
-console.log('Generated 12 SVGs in assets/')
+console.log('Generated 12 ultra-minimal SVGs in assets/')
