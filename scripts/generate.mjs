@@ -181,7 +181,7 @@ function headerSvg(t, mode) {
   <g transform="translate(${W / 2 + 24} 219)">
     <rect x="0.5" y="0.5" width="14" height="14" rx="2" fill="${t.surface}" stroke="${t.border}" stroke-width="1" />
     <text x="7.5" y="10.5" text-anchor="middle" class="sans" font-size="8.5" font-weight="700" fill="${t.muted}">in</text>
-    <text x="23" y="11" class="mono" font-size="11" fill="${t.secondary}">linkedin.com/in/muhammad-fahim-840732246</text>
+    <text x="23" y="11" class="mono" font-size="11" fill="${t.text}">LinkedIn ↗</text>
   </g>
 
   <line x1="0" y1="240.5" x2="${W}" y2="240.5" stroke="${t.border}" stroke-width="1" />
