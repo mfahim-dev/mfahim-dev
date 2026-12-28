@@ -12,7 +12,3 @@
 <p>
 <a href="https://mfahim.dev/#about"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img alt="Stack: 01 Frontend (React, Next.js, TypeScript, Tailwind CSS), 02 Backend & Data (Node.js, Express, MongoDB, PostgreSQL, Prisma, Redis, PHP, MySQL), 03 Mobile & AI (Flutter, Claude API, WhatsApp Cloud API, Supabase), and 04 Languages." src="assets/stack-light.svg" width="100%"></picture></a>
 </p>
-
-<p align="right">
-<sub><a href="https://mfahim.dev">mfahim.dev</a> · <a href="https://www.linkedin.com/in/muhammad-fahim-840732246">LinkedIn</a> · <a href="mailto:hello@mfahim.dev">hello@mfahim.dev</a></sub>
-</p>

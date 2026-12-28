@@ -127,6 +127,4 @@
 
   <!-- Bottom 45-degree diagonal hatched strip (y: 194..216) -->
   <rect x="1" y="195" width="898" height="20" fill="url(#hatch-s-light)" />
-  <rect x="404" y="197" width="92" height="16" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" />
-  <text x="450" y="208" text-anchor="middle" class="mono" font-size="9.5" fill="#71717A">mfahim.dev</text>
 </svg>

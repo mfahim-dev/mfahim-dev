@@ -162,18 +162,19 @@ function headerSvg(t, mode) {
     <text x="23" y="11" class="mono" font-size="11" fill="${t.secondary}">CS Student · COMSATS Abbottabad (2028)</text>
   </g>
 
-  <!-- Cell 1,2: Website -->
+  <!-- Cell 1,2: LinkedIn -->
   <g transform="translate(${W / 2 + 24} 191)">
     <rect x="0.5" y="0.5" width="14" height="14" rx="2" fill="${t.surface}" stroke="${t.border}" stroke-width="1" />
-    <circle cx="7.5" cy="7.5" r="3.5" stroke="${t.muted}" stroke-width="1" />
-    <text x="23" y="11" class="mono" font-size="11" fill="${t.text}">mfahim.dev ↗</text>
+    <text x="7.5" y="10.5" text-anchor="middle" class="sans" font-size="8.5" font-weight="700" fill="${t.muted}">in</text>
+    <text x="23" y="11" class="mono" font-size="11" fill="${t.secondary}">linkedin.com/in/muhammad-fahim-840732246</text>
   </g>
 
-  <!-- Cell 2,1: Focus / Location -->
+  <!-- Cell 2,1: Location -->
   <g transform="translate(24 219)">
     <rect x="0.5" y="0.5" width="14" height="14" rx="2" fill="${t.surface}" stroke="${t.border}" stroke-width="1" />
-    <path d="M5 5.5L7.5 7.5L5 9.5M8.2 9.5H10.5" stroke="${t.muted}" stroke-width="1" stroke-linecap="square" />
-    <text x="23" y="11" class="mono" font-size="11" fill="${t.secondary}">Pakistan · MERN, Next.js &amp; Flutter</text>
+    <path d="M7.5 11.2C7.5 11.2 10.2 8.7 10.2 6.7C10.2 5.2 9 4 7.5 4C6 4 4.8 5.2 4.8 6.7C4.8 8.7 7.5 11.2 7.5 11.2Z" stroke="${t.muted}" stroke-width="1" />
+    <circle cx="7.5" cy="6.7" r="1" fill="${t.muted}" />
+    <text x="23" y="11" class="mono" font-size="11" fill="${t.secondary}">Pakistan</text>
   </g>
 
   <!-- Cell 2,2: Email -->
@@ -357,9 +358,7 @@ function stackCardSvg(t, mode) {
   ${rows}
 
   <!-- Bottom 45-degree diagonal hatched strip (y: 194..216) -->
-  <rect x="1" y="195" width="${W - 2}" height="20" fill="url(#${patId})" />
-  <rect x="${W / 2 - 46}" y="197" width="92" height="16" fill="${t.bg}" stroke="${t.border}" stroke-width="1" />
-  <text x="${W / 2}" y="208" text-anchor="middle" class="mono" font-size="9.5" fill="${t.muted}">mfahim.dev</text>`,
+  <rect x="1" y="195" width="${W - 2}" height="20" fill="url(#${patId})" />`,
   )
 }
 
